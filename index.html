@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexusB Market — Le supermarché des sites web</title>
+<meta name="description" content="Chaque service de l'agence NexusB est un produit en rayon : prenez ce dont vous avez besoin, passez en caisse, repartez avec votre devis sous forme de ticket.">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:title" content="NexusB Market — Le supermarché des sites web">
+<meta property="og:description" content="Faites vos courses. Chaque service est un produit avec son code-barres et son prix.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1e8'/%3E%3Cg fill='%23111'%3E%3Crect x='4' y='6' width='2' height='20'/%3E%3Crect x='8' y='6' width='1' height='20'/%3E%3Crect x='11' y='6' width='3' height='20'/%3E%3Crect x='16' y='6' width='1' height='20'/%3E%3Crect x='19' y='6' width='2' height='20'/%3E%3Crect x='23' y='6' width='1' height='20'/%3E%3Crect x='26' y='6' width='2' height='20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   NEXUSB MARKET — DA « ticket de caisse / packaging »
+   Papier thermique, encre noire, rouge promo, jaune étiquette.
+   Bordures nettes, zéro arrondi, ombres dures sans flou.
+   ============================================================ */
+:root{
+  --paper:#f4f1e8;      /* papier thermique */
+  --paper-2:#eae6d9;
+  --ink:#111111;
+  --ink-soft:#5b5951;
+  --red:#e4002b;        /* rouge promo */
+  --yellow:#ffd400;     /* jaune étiquette */
+  --green:#00843d;      /* vert bio */
+  --shadow:5px 5px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+  --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+  --black:'Archivo Black',Impact,system-ui,sans-serif;
+  --gut:clamp(16px,4vw,40px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font:400 16px/1.6 var(--mono);
+  overflow-x:hidden;
+  /* trame d'impression thermique */
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 3px);
+}
+h1,h2,h3{font-family:var(--black);font-weight:400;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{width:min(1240px,100% - var(--gut)*2);margin-inline:auto}
+.mono-label{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.dashed{border-top:2px dashed var(--ink);height:0}
+
+/* ---------- bandeau défilant type caisse ---------- */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:9px 0;border-bottom:2px solid var(--ink)}
+.ticker-track{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:slide 38s linear infinite}
+.ticker span{font:700 11px/1 var(--mono);letter-spacing:.2em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- en-tête ---------- */
+header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+.head{display:flex;align-items:center;gap:16px;padding:14px 0;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:var(--black);font-size:22px;letter-spacing:-.02em}
+.logo .tag{background:var(--red);color:#fff;padding:3px 7px;font:700 10px/1 var(--mono);letter-spacing:.16em}
+.head nav{display:flex;gap:22px}
+.head nav a{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.head nav a:hover{border-color:var(--red)}
+.cart-btn{
+  display:flex;align-items:center;gap:9px;background:var(--yellow);color:var(--ink);
+  border:2px solid var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;
+  padding:10px 14px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  transition:transform .12s,box-shadow .12s;min-height:44px;
+}
+.cart-btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.cart-count{background:var(--red);color:#fff;min-width:22px;height:22px;display:grid;place-items:center;font-size:11px;padding:0 5px}
+@media(max-width:900px){.head nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,7vw,86px) 0 clamp(30px,5vw,56px)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,8.4vw,104px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{margin-top:22px;font-size:clamp(15px,1.6vw,18px);max-width:52ch;color:var(--ink-soft)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{border:2px solid var(--ink);padding:7px 11px;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#fff}
+.badge.red{background:var(--red);color:#fff;border-color:var(--red)}
+.badge.yellow{background:var(--yellow)}
+.receipt-mini{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 16px;font-size:12px}
+.receipt-mini .r-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.receipt-mini .r-tot{border-top:2px dashed var(--ink);margin-top:8px;padding-top:8px;font-family:var(--black);font-size:15px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.receipt-mini{display:none}}
+
+/* ---------- sections ---------- */
+/* scroll-margin : sans ça l'en-tête collant recouvre le titre de la section visée */
+section{padding:clamp(40px,6vw,80px) 0;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,4.4vw,50px)}
+.sec-head .mono-label{color:var(--red)}
+
+/* ---------- LE RAYON (3D) ---------- */
+#rayon{background:var(--ink);color:var(--paper);border-block:2px solid var(--ink);padding-bottom:clamp(30px,5vw,60px)}
+#rayon .sec-head .mono-label{color:var(--yellow)}
+#rayon h2{color:var(--paper)}
+.stage{position:relative;height:min(66vh,600px);min-height:420px;border:2px solid var(--paper);background:#0b0b0b;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.stage.can-grab canvas{cursor:grab}
+.stage.grabbing canvas{cursor:grabbing}
+.loader{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#0b0b0b;z-index:5;text-align:center}
+.loader.done{opacity:0;pointer-events:none;transition:opacity .5s}
+.loader p{font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--paper)}
+.loader .bar{width:min(240px,50vw);height:8px;border:2px solid var(--paper);margin-top:14px}
+.loader .bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s}
+.nav-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:48px;height:48px;display:grid;place-items:center;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-sm);
+  font-family:var(--black);font-size:18px;
+}
+.nav-arrow:hover{background:var(--yellow)}
+.nav-arrow.prev{left:14px}
+.nav-arrow.next{right:14px}
+/* en haut : en bas, la mention passait derrière le liseré d'étagère */
+.stage-hint{position:absolute;left:0;right:0;top:14px;text-align:center;z-index:4;font:700 10px/1 var(--mono);letter-spacing:.18em;color:#8b8b8b;pointer-events:none}
+
+/* barre produit sous la scène */
+.shelf-bar{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--paper);color:var(--ink);border:2px solid var(--paper);border-top:0;padding:18px 20px}
+.shelf-info h3{font-size:clamp(20px,3vw,30px)}
+.shelf-info .sub{font:700 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:6px}
+.shelf-info .desc{font-size:13px;color:var(--ink-soft);margin-top:8px;max-width:60ch}
+.shelf-buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.price-tag{font-family:var(--black);font-size:clamp(22px,3vw,32px);white-space:nowrap}
+.price-tag small{font-family:var(--mono);font-size:11px;display:block;letter-spacing:.1em;font-weight:700;color:var(--ink-soft)}
+.btn{
+  border:2px solid var(--ink);cursor:pointer;background:#fff;color:var(--ink);text-decoration:none;display:inline-block;
+  padding:14px 18px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;min-height:44px;white-space:nowrap;
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--red);color:#fff}
+.btn.yellow{background:var(--yellow)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+@media(max-width:760px){.shelf-bar{grid-template-columns:1fr}.nav-arrow{width:40px;height:40px}}
+
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:18px 0 0}
+.dots button{padding:8px 11px;background:transparent;color:#8b8b8b;border:2px solid #3a3a3a;cursor:pointer;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:38px}
+.dots button:hover{border-color:var(--paper);color:var(--paper)}
+.dots button[aria-current="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+
+/* ---------- tableau nutritionnel ---------- */
+.nutri{border:3px solid var(--ink);background:#fff;font-size:13px}
+.nutri .nt-head{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:3px solid var(--ink);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nutri .nt-row{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;border-bottom:1px solid #ddd}
+.nutri .nt-row:last-child{border-bottom:0}
+.nutri .nt-row.hi{background:var(--paper-2);font-weight:700}
+.nutri .nt-row.hi b{color:var(--red)}
+
+/* ---------- fiche produit ---------- */
+.sheet-back{position:fixed;inset:0;background:rgba(17,17,17,.55);z-index:80;display:none;padding:var(--gut);overflow:auto}
+.sheet-back.open{display:grid;place-items:center}
+.sheet{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:min(900px,100%);max-height:90vh;overflow:auto}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);padding:12px 16px;position:sticky;top:0;z-index:2}
+.sheet-top .mono-label{color:var(--yellow)}
+.icon-close{background:transparent;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1;min-width:44px;min-height:44px}
+.sheet-body{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px}
+.sheet-body h3{font-size:clamp(24px,3.6vw,38px)}
+.claim{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:6px 10px;margin-top:12px;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.sheet-body p.d{margin-top:16px;font-size:14px;color:var(--ink-soft)}
+.ing{margin-top:16px;font-size:12px;border-top:2px dashed var(--ink);padding-top:12px}
+.ing b{display:block;margin-bottom:5px;letter-spacing:.12em;font-size:11px}
+.sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:3px solid var(--ink);padding:18px 26px;background:#fff}
+@media(max-width:760px){.sheet-body{grid-template-columns:1fr}}
+
+/* ---------- réalisations ---------- */
+.proofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.proof{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;text-decoration:none;transition:transform .14s,box-shadow .14s}
+.proof:hover{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.proof .ph{position:relative;border-bottom:2px solid var(--ink);aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+.proof .ph img{width:100%;height:100%;object-fit:cover}
+.proof .stamp{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;padding:4px 8px;font:700 10px/1 var(--mono);letter-spacing:.12em}
+.proof .pb{padding:14px 15px 16px}
+.proof .pb h3{font-size:17px}
+.proof .pb .c{font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:7px}
+.proof .pb p{font-size:12.5px;color:var(--ink-soft);margin-top:9px}
+
+/* ---------- panier ---------- */
+.drawer-back{position:fixed;inset:0;background:rgba(17,17,17,.5);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-back.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:95;background:var(--paper);border-left:3px solid var(--ink);display:flex;flex-direction:column;transform:translateX(101%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.drawer.open{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);padding:14px 16px}
+.drawer-top b{font-family:var(--black);font-size:16px}
+.drawer-items{flex:1;overflow:auto;padding:16px}
+.drawer-foot{border-top:3px solid var(--ink);background:#fff;padding:16px}
+.line{background:#fff;border:2px solid var(--ink);padding:12px;margin-bottom:12px}
+.line-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.line-top b{font-family:var(--black);font-size:14px;text-transform:uppercase;line-height:1.1}
+.line-top .p{font-family:var(--black);font-size:15px;white-space:nowrap}
+.line .meta{font-size:10px;letter-spacing:.1em;color:var(--ink-soft);margin-top:4px;text-transform:uppercase}
+.line .bc{margin-top:9px}
+.line .bc svg{width:100%;height:34px;display:block}
+.line .rm{margin-top:9px;background:none;border:0;border-bottom:2px solid var(--red);color:var(--red);font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.empty{text-align:center;padding:40px 16px;color:var(--ink-soft);font-size:13px}
+.empty .big{font-family:var(--black);font-size:20px;color:var(--ink);margin-bottom:8px;text-transform:uppercase}
+.tot-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.tot-row.grand{border-top:2px dashed var(--ink);margin-top:9px;padding-top:9px;font-family:var(--black);font-size:20px}
+
+/* ---------- ticket de caisse ---------- */
+.till-back{position:fixed;inset:0;background:rgba(17,17,17,.62);z-index:100;display:none;overflow:auto;padding:var(--gut)}
+.till-back.open{display:block}
+.till{
+  width:min(390px,100%);margin:0 auto;background:#fff;color:var(--ink);
+  padding:26px 24px 34px;font-size:12.5px;line-height:1.55;box-shadow:0 20px 50px rgba(0,0,0,.35);
+  /* bords déchirés haut / bas, comme un ticket arraché */
+  -webkit-mask:
+    radial-gradient(circle 7px at 7px 0,transparent 98%,#000) repeat-x top left/14px 14px,
+    radial-gradient(circle 7px at 7px 100%,transparent 98%,#000) repeat-x bottom left/14px 14px,
+    linear-gradient(#000,#000) no-repeat center/100% calc(100% - 26px);
+          mask:
+    radial-gradient(circle 7px at 7px 0,transparent 98%,#000) repeat-x top left/14px 14px,
+    radial-gradient(circle 7px at 7px 100%,transparent 98%,#000) repeat-x bottom left/14px 14px,
+    linear-gradient(#000,#000) no-repeat center/100% calc(100% - 26px);
+}
+.till .c{text-align:center}
+.till .store{font-family:var(--black);font-size:24px}
+.till hr{border:0;border-top:2px dashed var(--ink);margin:12px 0}
+.till hr.thin{border-top:1px dashed #999;margin:8px 0}
+.till .kv{display:flex;justify-content:space-between;gap:10px}
+.till .it{margin:10px 0}
+.till .it .n{font-weight:700;text-transform:uppercase}
+.till .it .l{display:flex;justify-content:space-between;gap:10px;color:#333}
+.till .it svg{width:100%;height:30px;margin-top:5px}
+.till .grand{display:flex;justify-content:space-between;font-family:var(--black);font-size:19px;margin-top:6px}
+.till .thanks{font-family:var(--black);font-size:16px;margin-top:16px}
+.till .bc-big svg{width:100%;height:56px}
+.till-actions{width:min(390px,100%);margin:20px auto 0;display:flex;gap:10px;flex-wrap:wrap}
+.till-actions .btn{flex:1;text-align:center}
+
+/* ---------- pied ---------- */
+footer{background:var(--ink);color:var(--paper);padding:44px 0 30px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo b{color:var(--paper)}
+footer small{font-size:11px;letter-spacing:.08em;color:#8b8b8b}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.foot-links a:hover{color:var(--yellow)}
+
+/* ---------- impression : on ne sort que le ticket ---------- */
+@media print{
+  body>*:not(.till-back){display:none!important}
+  .till-back{position:static;display:block!important;background:#fff;padding:0}
+  .till{box-shadow:none;-webkit-mask:none;mask:none;width:100%}
+  .till-actions{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header>
+  <div class="wrap head">
+    <a href="#top" class="logo"><b>NEXUSB</b><span class="tag">MARKET</span></a>
+    <nav>
+      <a href="#rayon">Le rayon</a>
+      <a href="#preuves">Déjà vendus</a>
+      <a href="#caisse">La caisse</a>
+    </nav>
+    <button class="cart-btn" id="open-cart">Panier <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="mono-label" style="color:var(--red)">Ouvert 24 h/24 · 7 j/7 · Livraison en 3 semaines</div>
+      <h1 style="margin-top:14px">Faites vos<br>courses.<br><em>On code le reste.</em></h1>
+      <p class="lead">
+        NexusB est une agence web. Ici, chaque prestation est un produit posé en rayon :
+        prenez ce dont vous avez besoin, retournez la boîte, lisez l'étiquette.
+        Vous repartez avec un devis clair — sous forme de ticket de caisse.
+      </p>
+      <div class="badges">
+        <span class="badge red">Prix affichés</span>
+        <span class="badge">Zéro commission</span>
+        <span class="badge yellow">Sans abonnement caché</span>
+        <span class="badge">Conçu &amp; codé en France</span>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#rayon" class="btn primary">Entrer dans le magasin</a>
+        <a href="#caisse" class="btn ghost">Voir la caisse</a>
+      </div>
+    </div>
+
+    <aside class="receipt-mini" aria-hidden="true">
+      <div style="text-align:center">
+        <div style="font-family:var(--black);font-size:17px">NEXUSB MARKET</div>
+        <div style="font-size:10px;letter-spacing:.12em;margin-top:3px">TICKET TYPE</div>
+      </div>
+      <div class="dashed" style="margin:11px 0"></div>
+      <div class="r-row"><span>Design sur-mesure</span><b>990,00</b></div>
+      <div class="r-row"><span>Click &amp; collect</span><b>1 490,00</b></div>
+      <div class="r-row"><span>SEO &amp; perfs</span><b>690,00</b></div>
+      <div class="r-row" style="color:var(--red)"><span>Remise lot</span><b>-317,00</b></div>
+      <div class="r-tot r-row"><span>TOTAL TTC</span><span>3 424,80 €</span></div>
+      <div style="font-size:10px;text-align:center;margin-top:10px;letter-spacing:.1em">MERCI DE VOTRE VISITE</div>
+    </aside>
+  </div>
+</section>
+
+<section id="rayon">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="mono-label">Rayon principal · 6 références</div>
+        <h2 style="margin-top:10px">Le rayon</h2>
+      </div>
+      <p style="max-width:38ch;font-size:13px;color:#8b8b8b">
+        Attrapez un produit, tournez-le, lisez le dos. Comme au supermarché — sauf que
+        c'est votre futur site.
+      </p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="loader" id="loader">
+        <p id="load-txt">Ouverture du magasin…</p>
+        <div class="bar"><i id="load-bar"></i></div>
+      </div>
+      <button class="nav-arrow prev" id="prev" aria-label="Produit précédent">‹</button>
+      <button class="nav-arrow next" id="next" aria-label="Produit suivant">›</button>
+      <div class="stage-hint">Glissez pour tourner · Cliquez pour lire l'étiquette</div>
+    </div>
+
+    <div class="shelf-bar">
+      <div class="shelf-info">
+        <h3 id="p-name">—</h3>
+        <div class="sub" id="p-range">—</div>
+        <p class="desc" id="p-desc">—</p>
+      </div>
+      <div class="shelf-buy">
+        <div class="price-tag" id="p-price">—</div>
+        <button class="btn yellow" id="p-info">L'étiquette</button>
+        <button class="btn primary" id="p-add">Au panier</button>
+      </div>
+    </div>
+
+    <div class="dots" id="dots" role="tablist" aria-label="Choisir un produit"></div>
+  </div>
+</section>
+
+<section id="preuves">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="mono-label">Contrôle qualité</div>
+        <h2 style="margin-top:10px">Déjà passés en caisse</h2>
+      </div>
+      <p style="max-width:40ch;font-size:13px;color:var(--ink-soft)">
+        Des vrais commerces, des vrais sites en ligne. Cliquez pour les visiter.
+      </p>
+    </div>
+    <div class="proofs" id="proofs"></div>
+  </div>
+</section>
+
+<section id="caisse" style="border-top:2px solid var(--ink)">
+  <div class="wrap" style="text-align:center;max-width:760px">
+    <div class="mono-label" style="color:var(--red)">Caisse n° 01 · Aucune file d'attente</div>
+    <h2 style="font-size:clamp(28px,5vw,58px);margin-top:14px">Passez en caisse.<br>Repartez avec un devis.</h2>
+    <p style="margin-top:18px;color:var(--ink-soft);font-size:15px">
+      Votre panier se transforme en ticket détaillé : chaque prestation, son code-barres, son prix,
+      le total TTC. Imprimez-le ou envoyez-le nous sur WhatsApp — on répond sous 24 h.
+    </p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn primary" id="go-till">Passer en caisse</button>
+      <a class="btn" href="https://wa.me/33767704705?text=Bonjour%20NexusB%2C%20j'ai%20un%20projet%20de%20site" target="_blank" rel="noopener">Parler à un vendeur</a>
+    </div>
+    <p style="margin-top:22px;font-size:12px;color:var(--ink-soft)">
+      ✉ <a href="mailto:yliesmess@gmail.com?subject=Devis%20NexusB%20Market">yliesmess@gmail.com</a>
+      &nbsp;·&nbsp; ☏ +33 7 67 70 47 05
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><b>NEXUSB</b><span class="tag">MARKET</span></a>
+    <div class="foot-links">
+      <a href="#rayon">Le rayon</a>
+      <a href="#preuves">Réalisations</a>
+      <a href="https://wa.me/33767704705" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:yliesmess@gmail.com">Email</a>
+    </div>
+    <small>© <span id="year"></span> NexusB — Création de sites web sur-mesure.</small>
+  </div>
+</footer>
+
+<!-- fiche produit -->
+<div class="sheet-back" id="sheet-back" role="dialog" aria-modal="true" aria-labelledby="s-name">
+  <div class="sheet">
+    <div class="sheet-top">
+      <span class="mono-label" id="s-aisle">RAYON</span>
+      <button class="icon-close" id="s-close" aria-label="Fermer l'étiquette">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <h3 id="s-name">—</h3>
+        <span class="claim" id="s-claim">—</span>
+        <p class="d" id="s-desc">—</p>
+        <div class="ing"><b>INGRÉDIENTS</b><span id="s-ing">—</span></div>
+        <div class="ing"><b>CODE PRODUIT (EAN-13)</b><div id="s-bc" style="margin-top:6px"></div></div>
+      </div>
+      <div>
+        <div class="mono-label" style="margin-bottom:8px">Valeurs techniques</div>
+        <div class="nutri" id="s-nutri"></div>
+        <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--ink-soft)">
+          POIDS NET : <b id="s-net">—</b>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="price-tag" id="s-price">—</div>
+      <button class="btn primary" id="s-add">Mettre au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- panier -->
+<div class="drawer-back" id="drawer-back"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-top">
+    <b>VOTRE PANIER</b>
+    <button class="icon-close" id="d-close" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="drawer-items" id="d-items"></div>
+  <div class="drawer-foot">
+    <div class="tot-row"><span>Sous-total HT</span><span id="d-ht">0,00 €</span></div>
+    <div class="tot-row" id="d-remise-row" style="display:none;color:var(--red)"><span>Remise lot (-10 %)</span><span id="d-remise">0,00 €</span></div>
+    <div class="tot-row"><span>TVA 20 %</span><span id="d-tva">0,00 €</span></div>
+    <div class="tot-row grand"><span>TOTAL TTC</span><span id="d-ttc">0,00 €</span></div>
+    <button class="btn primary" id="d-checkout" style="width:100%;margin-top:14px" disabled>Passer en caisse</button>
+  </div>
+</aside>
+
+<!-- ticket -->
+<div class="till-back" id="till-back" role="dialog" aria-modal="true" aria-label="Ticket de caisse">
+  <div class="till" id="till"></div>
+  <div class="till-actions">
+    <button class="btn" id="t-close">Retour au rayon</button>
+    <button class="btn yellow" id="t-print">Imprimer</button>
+    <button class="btn primary" id="t-send">Envoyer sur WhatsApp</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.161.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.161.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ============================================================
+   0. DONNÉES
+   assets/catalog.json est généré par tools/build_models.py : le site et les
+   emballages 3D affichent donc forcément les mêmes prix et les mêmes EAN.
+   ============================================================ */
+const WHATSAPP = '33767704705';
+const TVA = 0.20;
+const REMISE_LOT = 0.10;                 // à partir de 3 produits
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const euro = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+
+const PROJECTS = [
+  { t:"La Marinada", c:"Restaurant · Click & Collect", img:"assets/shot-marinada.png",
+    d:"Commande en ligne pour un restaurant de tacos à Lyon. Paiement Stripe, comptes clients, back-office cuisine.",
+    u:"https://marinade.onrender.com/" },
+  { t:"Braiz'N'Grill", c:"Snack Tex-Mex · App mobile", img:"assets/shot-braiz.png",
+    d:"Click & collect et application mobile pour un snack à Besançon. Commande, paiement et fidélité.",
+    u:"https://braizngrill.onrender.com" },
+  { t:"Dubai Habibi", c:"Location · Réservation", img:"assets/shot-habibi.png",
+    d:"Réservation et paiement en ligne pour jet skis et expériences à Dubaï. Site multilingue.",
+    u:"https://dubai-habibi.onrender.com/" },
+  { t:"Dubai Web Studio", c:"Plateforme multi-sites", img:"assets/shot-dubai.png",
+    d:"Un socle unique qui héberge tous les sites clients. Livraison en 48 h, zéro maintenance serveur.",
+    u:"https://dubai-sites.onrender.com/" },
+];
+
+/* ============================================================
+   1. CODE-BARRES EAN-13 EN SVG
+   Même encodage que le générateur Python : les codes du ticket sont
+   identiques à ceux imprimés sur les emballages, et réellement scannables.
+   ============================================================ */
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+const R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+const PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+
+function eanSvg(code, h = 40){
+  const d = [...code].map(Number);
+  let bits = '101';
+  for (let i=0;i<6;i++) bits += (PAR[d[0]][i]==='L' ? L : G)[d[i+1]];
+  bits += '01010';
+  for (let i=7;i<13;i++) bits += R[d[i]];
+  bits += '101';
+
+  const W = 113;                                   // 95 modules + quiet zones
+  const isGuard = i => i<3 || (i>=45 && i<50) || i>=92;
+  const barH = h*0.74;
+  let out = `<svg viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" role="img" aria-label="Code-barres ${code}"><rect width="${W}" height="${h}" fill="#fff"/>`;
+  for (let i=0;i<95;i++)
+    if (bits[i]==='1')
+      out += `<rect x="${9+i}" y="0" width="1.02" height="${barH + (isGuard(i) ? h*0.08 : 0)}" fill="#111"/>`;
+
+  const fs = h*0.20;
+  const digit = (mod, ch) =>
+    `<text x="${9+mod}" y="${h*0.985}" font-family="Space Mono,monospace" font-size="${fs}" text-anchor="middle" fill="#111">${ch}</text>`;
+  out += digit(-3.5, code[0]);
+  for (let i=0;i<6;i++) out += digit(3+i*7+3.5, code[i+1]);
+  for (let i=0;i<6;i++) out += digit(50+i*7+3.5, code[i+7]);
+  return out + '</svg>';
+}
+
+/* ============================================================
+   2. PANIER
+   ============================================================ */
+const cart = [];
+
+function totals(){
+  const ht = cart.reduce((s,p) => s + p.price, 0);
+  const remise = cart.length >= 3 ? ht * REMISE_LOT : 0;
+  const base = ht - remise;
+  return { ht, remise, tva: base*TVA, ttc: base*(1+TVA) };
+}
+
+function renderCart(){
+  $('#cart-count').textContent = cart.length;
+  const box = $('#d-items');
+
+  if (!cart.length){
+    box.innerHTML = `<div class="empty"><div class="big">Panier vide</div>
+      Votre chariot n'attend que vous.<br>Le rayon est juste là.</div>`;
+  } else {
+    box.innerHTML = cart.map((p,i) => `
+      <div class="line">
+        <div class="line-top"><b>${p.name}</b><span class="p">${euro(p.price)}</span></div>
+        <div class="meta">${p.aisle} · Net ${p.net}</div>
+        <div class="bc">${eanSvg(p.ean, 40)}</div>
+        <button class="rm" data-i="${i}">Retirer du panier</button>
+      </div>`).join('');
+    box.querySelectorAll('.rm').forEach(b =>
+      b.onclick = () => { cart.splice(+b.dataset.i, 1); renderCart(); });
+  }
+
+  const t = totals();
+  $('#d-ht').textContent  = euro(t.ht);
+  $('#d-tva').textContent = euro(t.tva);
+  $('#d-ttc').textContent = euro(t.ttc);
+  $('#d-remise-row').style.display = t.remise ? 'flex' : 'none';
+  $('#d-remise').textContent = '-' + euro(t.remise);
+  $('#d-checkout').disabled = !cart.length;
+}
+
+const openDrawer  = () => { $('#drawer').classList.add('open');    $('#drawer-back').classList.add('open'); };
+const closeDrawer = () => { $('#drawer').classList.remove('open'); $('#drawer-back').classList.remove('open'); };
+
+function addToCart(p){
+  if (cart.some(c => c.id === p.id)){ openDrawer(); return; }   // un produit = une ligne
+  cart.push(p);
+  renderCart();
+  if (!REDUCED && window.gsap)
+    gsap.fromTo('#open-cart', { scale:1 }, { scale:1.12, duration:.14, yoyo:true, repeat:1, ease:'power2.out' });
+  openDrawer();
+}
+
+$('#open-cart').onclick   = openDrawer;
+$('#d-close').onclick     = closeDrawer;
+$('#drawer-back').onclick = closeDrawer;
+
+/* ============================================================
+   3. TICKET DE CAISSE
+   ============================================================ */
+function renderTill(){
+  const t = totals();
+  const now = new Date();
+  const dt = now.toLocaleDateString('fr-FR') + ' ' +
+             now.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+  const order = String(Math.floor(Math.random()*899999 + 100000));
+
+  const items = cart.map(p => `
+    <div class="it">
+      <div class="n">${p.name}</div>
+      <div class="l"><span>1 × ${p.unit}</span><span>${euro(p.price)}</span></div>
+      ${eanSvg(p.ean, 30)}
+    </div>`).join('<hr class="thin">');
+
+  $('#till').innerHTML = `
+    <div class="c">
+      <div class="store">NEXUSB MARKET</div>
+      <div style="font-size:10px;letter-spacing:.16em;margin-top:4px">CRÉATION DE SITES WEB · FRANCE</div>
+      <div style="font-size:11px;margin-top:6px">nexusbweb.onrender.com</div>
+    </div>
+    <hr>
+    <div class="kv"><span>CAISSE 01</span><span>${dt}</span></div>
+    <div class="kv"><span>VENDEUR</span><span>NEXUSB</span></div>
+    <div class="kv"><span>TICKET N°</span><span>${order}</span></div>
+    <hr>
+    ${items}
+    <hr>
+    <div class="kv"><span>SOUS-TOTAL HT</span><span>${euro(t.ht)}</span></div>
+    ${t.remise ? `<div class="kv" style="color:#e4002b"><span>REMISE LOT -10 %</span><span>-${euro(t.remise)}</span></div>` : ''}
+    <div class="kv"><span>TVA 20 %</span><span>${euro(t.tva)}</span></div>
+    <div class="grand"><span>TOTAL TTC</span><span>${euro(t.ttc)}</span></div>
+    <hr>
+    <div class="kv" style="font-size:11px"><span>ARTICLES</span><span>${cart.length}</span></div>
+    <div class="kv" style="font-size:11px"><span>MODE DE RÈGLEMENT</span><span>DEVIS</span></div>
+    <div class="kv" style="font-size:11px"><span>LIVRAISON ESTIMÉE</span><span>3 SEMAINES</span></div>
+    <hr>
+    <div class="c">
+      <div class="thanks">MERCI DE VOTRE VISITE</div>
+      <div style="font-size:11px;margin-top:6px">Ce ticket vaut devis. Valable 30 jours.<br>Aucun engagement, aucun abonnement caché.</div>
+      <div class="bc-big" style="margin-top:14px">${eanSvg('3401000000064', 56)}</div>
+      <div style="font-size:10px;letter-spacing:.14em;margin-top:8px">★ À BIENTÔT DANS NOS RAYONS ★</div>
+    </div>`;
+}
+
+function openTill(){
+  if (!cart.length){ openDrawer(); return; }
+  renderTill();
+  closeDrawer();
+  $('#till-back').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!REDUCED && window.gsap)
+    gsap.from('#till', { y:-70, opacity:0, duration:.55, ease:'power3.out' });
+}
+const closeTill = () => { $('#till-back').classList.remove('open'); document.body.style.overflow = ''; };
+
+$('#go-till').onclick     = openTill;
+$('#d-checkout').onclick  = openTill;
+$('#t-close').onclick     = closeTill;
+$('#t-print').onclick     = () => window.print();
+$('#t-send').onclick      = () => {
+  const t = totals();
+  const msg = ['Bonjour NexusB, voici mon ticket NexusB Market :', '']
+    .concat(cart.map(p => `• ${p.name} — ${euro(p.price)}`))
+    .concat(['', `TOTAL TTC : ${euro(t.ttc)}`, '', 'Je souhaite un devis.'])
+    .join('\n');
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+};
+
+/* ============================================================
+   4. FICHE PRODUIT (l'étiquette)
+   ============================================================ */
+let sheetProduct = null;
+
+function openSheet(p){
+  sheetProduct = p;
+  $('#s-aisle').textContent = p.aisle;
+  $('#s-name').textContent  = p.name;
+  $('#s-claim').textContent = p.claim;
+  $('#s-desc').textContent  = p.desc;
+  $('#s-ing').textContent   = p.ingredients;
+  $('#s-net').textContent   = p.net;
+  $('#s-price').innerHTML   = `${p.priceFr} €<small>TTC · à partir de</small>`;
+  $('#s-bc').innerHTML      = eanSvg(p.ean, 46);
+  $('#s-nutri').innerHTML   =
+    `<div class="nt-head"><span>Composition</span><span>Quantité</span></div>` +
+    p.nutrition.map(([k,v]) =>
+      `<div class="nt-row${k.startsWith('dont') ? ' hi' : ''}"><span>${k}</span><b>${v}</b></div>`).join('');
+
+  $('#sheet-back').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!REDUCED && window.gsap)
+    gsap.from('.sheet', { scale:.94, opacity:0, duration:.3, ease:'power3.out' });
+}
+function closeSheet(){
+  $('#sheet-back').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#s-close').onclick   = closeSheet;
+$('#sheet-back').onclick = e => { if (e.target === $('#sheet-back')) closeSheet(); };
+$('#s-add').onclick     = () => { if (sheetProduct){ addToCart(sheetProduct); closeSheet(); } };
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ closeTill(); closeSheet(); closeDrawer(); }
+});
+
+/* ============================================================
+   5. LE RAYON EN 3D
+   ============================================================ */
+const stage = $('#stage');
+const SPACING = 2.5;
+const SHELF_Y = -1.05;
+let PRODUCTS = [], models = [], focus = 0;
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b0b0b');
+
+// Les produits reposent sur l'étagère (base à SHELF_Y), pas centrés sur l'origine :
+// la caméra vise donc leur milieu, sinon ils s'affichent trop bas et trop petits.
+const LOOK_AT = new THREE.Vector3(0, -0.30, 0);
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+camera.position.set(0, 0.05, 4.2);
+camera.lookAt(LOOK_AT);
+
+// Éclairage studio : environnement doux pour les reflets PBR + une key light qui porte l'ombre
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(2.6, 5, 4);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.near = 1;  key.shadow.camera.far = 16;
+key.shadow.camera.left = -5; key.shadow.camera.right = 5;
+key.shadow.camera.top = 5;   key.shadow.camera.bottom = -5;
+key.shadow.bias = -0.0008;
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0xffd9b0, 0.55);
+fill.position.set(-4, 2, 3);
+scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+
+// Étagère : un plan qui ne reçoit QUE l'ombre, pour garder le fond noir
+const shelf = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.ShadowMaterial({ opacity:0.45 }));
+shelf.rotation.x = -Math.PI / 2;
+shelf.position.y = SHELF_Y;
+shelf.receiveShadow = true;
+scene.add(shelf);
+
+// Liseré jaune du bord d'étagère
+const edge = new THREE.Mesh(
+  new THREE.BoxGeometry(80, 0.06, 0.06),
+  new THREE.MeshStandardMaterial({ color:'#ffd400', roughness:.45 })
+);
+edge.position.set(0, SHELF_Y + 0.03, 1.6);
+scene.add(edge);
+
+const shelfGroup = new THREE.Group();
+scene.add(shelfGroup);
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.position.z = w < 700 ? 6.2 : 4.2;   // on recule sur mobile pour cadrer le produit
+  camera.lookAt(LOOK_AT);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+/* ---------- chargement des .glb ---------- */
+const loader = new GLTFLoader();
+
+function loadOne(p, i){
+  return new Promise((resolve, reject) => {
+    loader.load(p.model, gltf => {
+      const root = gltf.scene;
+
+      // Chaque produit a une hauteur différente : on le pose sur l'étagère,
+      // au lieu de le centrer sur son origine.
+      const bb = new THREE.Box3().setFromObject(root);
+      root.position.y = -bb.min.y;
+      root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+
+      const holder = new THREE.Group();
+      holder.add(root);
+      holder.position.set(i * SPACING, SHELF_Y, 0);
+      holder.userData = { product:p, index:i, spin:root };
+
+      shelfGroup.add(holder);
+      models[i] = holder;
+      resolve(holder);
+    }, undefined, reject);
+  });
+}
+
+/* ---------- focus ---------- */
+function setFocus(i, animate = true){
+  focus = (i + PRODUCTS.length) % PRODUCTS.length;
+  const p = PRODUCTS[focus];
+  const dur = (animate && !REDUCED) ? 0.85 : 0.001;
+
+  gsap.to(shelfGroup.position, { x: -focus * SPACING, duration: dur, ease:'power3.inOut' });
+
+  models.forEach((m, k) => {
+    if (!m) return;
+    const on = k === focus;
+    gsap.to(m.scale,    { x:on?1:.72, y:on?1:.72, z:on?1:.72, duration:dur, ease:'power3.out' });
+    gsap.to(m.position, { z:on?0:-0.7, y:SHELF_Y, duration:dur, ease:'power3.out' });
+    if (!on) gsap.to(m.userData.spin.rotation, { x:0, z:0, duration:dur });
+  });
+
+  $('#p-name').textContent  = p.name;
+  $('#p-range').textContent = p.range + ' · ' + p.aisle;
+  $('#p-desc').textContent  = p.desc;
+  $('#p-price').innerHTML   = `${p.priceFr} €<small>TTC · Net ${p.net}</small>`;
+  document.querySelectorAll('#dots button').forEach((b,k) =>
+    b.setAttribute('aria-current', String(k === focus)));
+}
+
+/* ---------- survol / glissé / clic ---------- */
+const ray = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let hovered = null, dragging = false, dragDist = 0, lastX = 0, spinVel = 0;
+
+function pointerAt(e){
+  const r = stage.getBoundingClientRect();
+  ptr.x =  ((e.clientX - r.left) / r.width)  * 2 - 1;
+  ptr.y = -((e.clientY - r.top)  / r.height) * 2 + 1;
+}
+
+function pick(){
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(shelfGroup.children, true);
+  if (!hits.length) return null;
+  let o = hits[0].object;
+  while (o.parent && !o.userData.product) o = o.parent;   // remonter au holder
+  return o.userData.product ? o : null;
+}
+
+function unhover(){
+  if (!hovered || REDUCED) { hovered = null; return; }
+  gsap.to(hovered.userData.spin.rotation, { x:0, z:0, duration:.4, ease:'power2.out' });
+  gsap.to(hovered.position, { y:SHELF_Y, duration:.35, ease:'power2.out' });
+  hovered = null;
+}
+
+stage.addEventListener('pointermove', e => {
+  pointerAt(e);
+
+  if (dragging){
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    dragDist += Math.abs(dx);
+    spinVel = dx * 0.006;
+    const f = models[focus];
+    if (f) f.userData.spin.rotation.y += spinVel;
+    return;
+  }
+
+  const hit = pick();
+  stage.classList.toggle('can-grab', !!hit);
+  if (hit === hovered) return;
+
+  unhover();
+  hovered = hit;
+
+  if (hovered && !REDUCED){
+    // Le produit se décolle et s'incline vers le curseur : il « répond » à la main
+    gsap.to(hovered.position, { y: SHELF_Y + 0.12, duration:.35, ease:'back.out(2)' });
+    gsap.to(hovered.userData.spin.rotation, { x:-ptr.y*0.14, z:ptr.x*0.06, duration:.5, ease:'power2.out' });
+  }
+});
+
+stage.addEventListener('pointerdown', e => {
+  pointerAt(e);
+  if (!pick()) return;
+  dragging = true; dragDist = 0; lastX = e.clientX; spinVel = 0;
+  stage.classList.add('grabbing');
+  stage.setPointerCapture(e.pointerId);
+});
+
+stage.addEventListener('pointerup', e => {
+  stage.classList.remove('grabbing');
+  if (!dragging) return;
+  dragging = false;
+  try { stage.releasePointerCapture(e.pointerId); } catch {}
+
+  if (dragDist < 6){                       // vrai clic, pas un glissé
+    pointerAt(e);
+    const hit = pick();
+    if (hit){
+      if (hit.userData.index === focus) openSheet(hit.userData.product);
+      else setFocus(hit.userData.index);
+    }
+  }
+});
+
+stage.addEventListener('pointerleave', () => {
+  dragging = false;
+  stage.classList.remove('grabbing');
+  unhover();
+});
+
+$('#prev').onclick   = () => setFocus(focus - 1);
+$('#next').onclick   = () => setFocus(focus + 1);
+$('#p-info').onclick = () => openSheet(PRODUCTS[focus]);
+$('#p-add').onclick  = () => addToCart(PRODUCTS[focus]);
+
+addEventListener('keydown', e => {
+  if (!PRODUCTS.length) return;
+  if (e.key === 'ArrowLeft')  setFocus(focus - 1);
+  if (e.key === 'ArrowRight') setFocus(focus + 1);
+});
+
+/* ---------- boucle ---------- */
+const clock = new THREE.Clock();
+function tick(){
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const f = models[focus];
+
+  if (f){
+    const rot = f.userData.spin.rotation;
+    if (!dragging && !hovered && !REDUCED){
+      rot.y += dt * 0.28;                            // rotation lente d'exposition
+    } else if (!dragging && Math.abs(spinVel) > 1e-4){
+      rot.y += spinVel;                              // inertie après le glissé
+      spinVel *= 0.94;
+    }
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   6. DÉMARRAGE
+   ============================================================ */
+function renderProofs(){
+  $('#proofs').innerHTML = PROJECTS.map(p => `
+    <a class="proof" href="${p.u}" target="_blank" rel="noopener">
+      <div class="ph">
+        <img src="${p.img}" alt="Aperçu du site ${p.t}" loading="lazy">
+        <span class="stamp">EN LIGNE</span>
+      </div>
+      <div class="pb">
+        <h3>${p.t}</h3>
+        <div class="c">${p.c}</div>
+        <p>${p.d}</p>
+      </div>
+    </a>`).join('');
+}
+
+function renderTicker(){
+  const msg = ['NEXUSB MARKET','OUVERT 24 H/24','PRIX AFFICHÉS','ZÉRO COMMISSION',
+               'CONÇU & CODÉ EN FRANCE','SANS ABONNEMENT CACHÉ','LIVRAISON 3 SEMAINES','★'];
+  const one = msg.map(m => `<span>${m}</span>`).join('');
+  $('#ticker').innerHTML = one + one;      // dupliqué : la boucle se referme sans saut
+}
+
+function renderDots(){
+  $('#dots').innerHTML = PRODUCTS.map((p,i) =>
+    `<button role="tab" data-i="${i}" aria-current="${i===0}">${String(i+1).padStart(2,'0')} · ${p.range}</button>`).join('');
+  $('#dots').querySelectorAll('button').forEach(b =>
+    b.onclick = () => setFocus(+b.dataset.i));
+}
+
+async function boot(){
+  $('#year').textContent = new Date().getFullYear();
+  renderTicker();
+  renderProofs();
+  renderCart();
+  resize();
+
+  const res = await fetch('assets/catalog.json');
+  if (!res.ok) throw new Error('catalog.json introuvable');
+  PRODUCTS = await res.json();
+  renderDots();
+
+  let done = 0;
+  const bump = () => {
+    done++;
+    $('#load-bar').style.width = Math.round(done / PRODUCTS.length * 100) + '%';
+    $('#load-txt').textContent = `Mise en rayon… ${done}/${PRODUCTS.length}`;
+  };
+
+  await Promise.all(PRODUCTS.map((p,i) => loadOne(p,i).then(m => { bump(); return m; })));
+
+  setFocus(0, false);
+  $('#loader').classList.add('done');
+  tick();
+
+  if (!REDUCED && window.gsap){
+    // Mise en rayon : les produits tombent sur l'étagère l'un après l'autre
+    gsap.from(models.map(m => m.position), {
+      y: SHELF_Y + 2.4, duration:.9, ease:'back.out(1.4)', stagger:.07
+    });
+  }
+}
+
+boot().catch(err => {
+  console.error(err);
+  $('#load-txt').textContent = "Le rayon n'a pas pu être chargé.";
+  $('#load-bar').style.background = '#e4002b';
+  $('#load-bar').style.width = '100%';
+});
+</script>
+</body>
+</html>

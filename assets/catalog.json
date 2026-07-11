@@ -1,0 +1,242 @@
+[
+  {
+    "id": "click-collect",
+    "shape": "box",
+    "name": "CLICK & COLLECT",
+    "range": "Vente en ligne",
+    "claim": "PANIER + PAIEMENT SÉCURISÉ",
+    "desc": "Ton commerce prend les commandes et encaisse directement sur ton site : panier, paiement sécurisé Stripe et suivi de commande. Parfait pour le click & collect.",
+    "net": "900 g",
+    "unit": "le site",
+    "price": 1490.0,
+    "priceFr": "1 490,00",
+    "ean": "3401000000019",
+    "aisle": "RAYON 01 — ÉPICERIE",
+    "color": "#e4002b",
+    "accent": "#ffd400",
+    "nutrition": [
+      [
+        "Commandes en ligne",
+        "illimitées"
+      ],
+      [
+        "Paiement sécurisé",
+        "Stripe"
+      ],
+      [
+        "Back-office cuisine",
+        "inclus"
+      ],
+      [
+        "Comptes clients",
+        "inclus"
+      ],
+      [
+        "dont commissions cachées",
+        "0 %"
+      ]
+    ],
+    "ingredients": "Panier, tunnel de commande, paiement Stripe, comptes clients, back-office, notifications e-mail. Sans commission sur les ventes.",
+    "model": "assets/models/click-collect.glb"
+  },
+  {
+    "id": "reservation-app",
+    "shape": "can",
+    "name": "RESERVA BOOST",
+    "range": "Réservation & app mobile",
+    "claim": "RÉSERVE EN 3 CLICS",
+    "desc": "Tes clients réservent ou commandent en quelques clics, depuis le web ou une vraie application mobile installée à ton nom sur leur téléphone.",
+    "net": "33 cl",
+    "unit": "l'app",
+    "price": 1890.0,
+    "priceFr": "1 890,00",
+    "ean": "3401000000026",
+    "aisle": "RAYON 02 — BOISSONS",
+    "color": "#0052cc",
+    "accent": "#ffd400",
+    "nutrition": [
+      [
+        "Réservation en ligne",
+        "24 h/24"
+      ],
+      [
+        "Application mobile",
+        "iOS + Android"
+      ],
+      [
+        "Rappels automatiques",
+        "SMS / e-mail"
+      ],
+      [
+        "Programme fidélité",
+        "inclus"
+      ],
+      [
+        "dont double réservation",
+        "0 %"
+      ]
+    ],
+    "ingredients": "Moteur de réservation, calendrier de disponibilités, application mobile à ton nom, rappels automatiques, fidélité.",
+    "model": "assets/models/reservation-app.glb"
+  },
+  {
+    "id": "design",
+    "shape": "bottle",
+    "name": "DESIGN EXTRA VIERGE",
+    "range": "Design qui marque",
+    "claim": "PREMIÈRE PRESSION À FROID",
+    "desc": "Une identité unique, des animations et des effets modernes qui donnent tout de suite confiance à tes visiteurs. Zéro template.",
+    "net": "75 cl",
+    "unit": "l'identité",
+    "price": 990.0,
+    "priceFr": "990,00",
+    "ean": "3401000000033",
+    "aisle": "RAYON 03 — ÉPICERIE FINE",
+    "color": "#00843d",
+    "accent": "#ffd400",
+    "nutrition": [
+      [
+        "Direction artistique",
+        "sur-mesure"
+      ],
+      [
+        "Maquettes avant code",
+        "incluses"
+      ],
+      [
+        "Animations & effets",
+        "inclus"
+      ],
+      [
+        "Responsive mobile",
+        "100 %"
+      ],
+      [
+        "dont template acheté",
+        "0 g"
+      ]
+    ],
+    "ingredients": "Direction artistique, maquettes validées avant développement, système de couleurs et typographie, animations, déclinaison mobile.",
+    "model": "assets/models/design.glb"
+  },
+  {
+    "id": "seo-perf",
+    "shape": "pouch",
+    "name": "SEO CHIPS",
+    "range": "Rapide & visible sur Google",
+    "claim": "ULTRA CROUSTILLANT",
+    "desc": "Un site qui s'affiche instantanément et qui remonte dans les recherches Google — pour que plus de clients te trouvent tout seuls.",
+    "net": "150 g",
+    "unit": "la visibilité",
+    "price": 690.0,
+    "priceFr": "690,00",
+    "ean": "3401000000040",
+    "aisle": "RAYON 04 — APÉRITIF",
+    "color": "#f05a14",
+    "accent": "#111111",
+    "nutrition": [
+      [
+        "Score PageSpeed",
+        "95+/100"
+      ],
+      [
+        "Référencement Google",
+        "optimisé"
+      ],
+      [
+        "Fiche Google Maps",
+        "incluse"
+      ],
+      [
+        "Temps de chargement",
+        "< 1 s"
+      ],
+      [
+        "dont temps d'attente",
+        "0 s"
+      ]
+    ],
+    "ingredients": "Optimisation technique, balises et données structurées, fiche Google Business, images compressées, suivi des positions.",
+    "model": "assets/models/seo-perf.glb"
+  },
+  {
+    "id": "automatisation",
+    "shape": "jar",
+    "name": "AUTOMATISATION",
+    "range": "On automatise pour toi",
+    "claim": "CONSERVE 12 MOIS",
+    "desc": "Emails de confirmation, relances, contenus… on met en place les automatismes qui te font gagner du temps chaque jour, sans y penser.",
+    "net": "420 g",
+    "unit": "le temps gagné",
+    "price": 790.0,
+    "priceFr": "790,00",
+    "ean": "3401000000057",
+    "aisle": "RAYON 05 — CONSERVES",
+    "color": "#5b2ca0",
+    "accent": "#ffd400",
+    "nutrition": [
+      [
+        "E-mails automatiques",
+        "illimités"
+      ],
+      [
+        "Relances clients",
+        "programmées"
+      ],
+      [
+        "Heures gagnées / mois",
+        "~ 20 h"
+      ],
+      [
+        "Mise en route",
+        "on s'en occupe"
+      ],
+      [
+        "dont tâches manuelles",
+        "0"
+      ]
+    ],
+    "ingredients": "Confirmations automatiques, relances panier, rapports hebdomadaires, connexion à tes outils existants.",
+    "model": "assets/models/automatisation.glb"
+  },
+  {
+    "id": "cle-en-main",
+    "shape": "box",
+    "name": "PACK TOUT-EN-UN",
+    "range": "Clé en main & suivi",
+    "claim": "FORMAT FAMILIAL — LE + AVANTAGEUX",
+    "desc": "Mise en ligne, nom de domaine, hébergement et accompagnement. Ton site évolue, on s'occupe de toute la technique. Tous les rayons dans un seul carton.",
+    "net": "2 kg",
+    "unit": "tout compris",
+    "price": 2990.0,
+    "priceFr": "2 990,00",
+    "ean": "3401000000064",
+    "aisle": "RAYON 06 — LOT ÉCONOMIQUE",
+    "color": "#111111",
+    "accent": "#ffd400",
+    "nutrition": [
+      [
+        "Tous les produits",
+        "inclus"
+      ],
+      [
+        "Nom de domaine",
+        "1 an offert"
+      ],
+      [
+        "Hébergement",
+        "1 an offert"
+      ],
+      [
+        "Support & évolutions",
+        "12 mois"
+      ],
+      [
+        "dont surprise sur la facture",
+        "0 €"
+      ]
+    ],
+    "ingredients": "Le catalogue complet : vente en ligne, réservation, design, SEO, automatisation. Domaine, hébergement et support inclus 12 mois.",
+    "model": "assets/models/cle-en-main.glb"
+  }
+]

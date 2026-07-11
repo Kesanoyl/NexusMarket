@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: nexusmarket
+    runtime: static
+    buildCommand: "echo 'Site statique — aucun build'"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600

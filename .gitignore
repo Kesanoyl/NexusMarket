@@ -1,0 +1,8 @@
+# OS / éditeur
+.DS_Store
+Thumbs.db
+*.log
+
+# Fichiers temporaires de vérification
+assets/_*.png
+_verify.html
